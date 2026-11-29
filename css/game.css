@@ -171,11 +171,22 @@ body:has(.overlay:not([hidden])) .comms-toggle {
   color: var(--amber);
   border-color: var(--amber);
 }
-/* The fire pad sits bottom right on touch screens. */
+/* Clear of the centred hint bar in narrow windows. */
+@media (max-width: 900px) {
+  .fullscreen-toggle {
+    bottom: 60px;
+  }
+}
+/* The fire pad sits bottom right on touch screens, so in play the button goes under the status panel. */
 body.touch .fullscreen-toggle {
   bottom: auto;
   top: 120px;
   min-height: 32px;
+}
+/* An open overlay hides the fire pad, and the panel would sit under the button at the top. */
+body.touch:has(.overlay:not([hidden])) .fullscreen-toggle {
+  top: auto;
+  bottom: 14px;
 }
 
 .radar-wrap {

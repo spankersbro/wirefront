@@ -213,6 +213,8 @@ function startGame() {
   G.wave = 1;
   G.lives = 3;
   resetPlayer();
+  // Mouse movement queued while game over released the pointer lock.
+  mouseTurn.dx = 0;
   resetGeminiForNewGame();
   pShots.forEach(function (s) {
     scene.remove(s.mesh);
