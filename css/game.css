@@ -154,6 +154,30 @@ body:has(.overlay:not([hidden])) .comms-toggle {
   visibility: hidden;
 }
 
+.fullscreen-toggle {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 25;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: var(--panel);
+  color: var(--phosphor);
+  border: 1px solid var(--phosphor-dim);
+  padding: 0.3rem 0.45rem;
+}
+.fullscreen-toggle[aria-pressed='true'] {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+/* The fire pad sits bottom right on touch screens. */
+body.touch .fullscreen-toggle {
+  bottom: auto;
+  top: 120px;
+  min-height: 32px;
+}
+
 .radar-wrap {
   position: absolute;
   top: 12px;

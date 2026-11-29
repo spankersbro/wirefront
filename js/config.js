@@ -78,6 +78,8 @@ export const SPAWN_CLEAR = 26;
 export const PLAYER_SPEED_FWD = 15;
 export const PLAYER_SPEED_REV = 9;
 export const PLAYER_TURN_RATE = 1.7;
+// Radians per pixel of mouse movement: 1000 px turns the tank about 140 degrees.
+export const MOUSE_TURN_PER_PX = 0.0025;
 export const PLAYER_SHOT_SPEED = 62;
 export const ENEMY_SHOT_SPEED = 17;
 export const FIRE_COOLDOWN = 0.26;

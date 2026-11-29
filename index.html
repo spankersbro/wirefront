@@ -48,7 +48,7 @@
   <div class="comms-feed" id="commsFeed" aria-live="polite"></div>
 
   <div class="hint-bar" id="hintBar">
-    <span class="desktop-only">◄►/A D turn &nbsp;·&nbsp; ▲▼/W S throttle &nbsp;·&nbsp; SPACE fire &nbsp;·&nbsp; M mute comms</span>
+    <span class="desktop-only">◄►/A D or mouse turn &nbsp;·&nbsp; ▲▼/W S throttle &nbsp;·&nbsp; SPACE/click fire &nbsp;·&nbsp; F full screen &nbsp;·&nbsp; M mute comms</span>
     <span class="touch-only">LEFT STICK: drive &nbsp;·&nbsp; RIGHT PAD: fire</span>
   </div>
 
@@ -63,8 +63,9 @@
     <p class="tagline">Vector Armor Combat</p>
     <div class="rule"></div>
     <p class="controls-legend">
-      <b>Drive</b> — A/D or ◄► to turn, W/S or ▲▼ for throttle<br>
+      <b>Drive</b> — A/D, ◄► or the mouse to turn, W/S or ▲▼ for throttle<br>
       <b>Fire</b> — Space, click, or tap the pad<br>
+      Click in the game to steer with the mouse, Esc to let go. F for full screen.<br>
       Your cannon points where your hull points. Aim by driving.
     </p>
     <div class="rule"></div>
@@ -98,6 +99,9 @@
     <button class="arcade-btn blink" id="retryBtn">▶ Retry</button>
   </div>
 </div>
+
+<!-- After the overlays, so Tab on the title reaches Engage first. -->
+<button class="fullscreen-toggle" id="fullscreenToggle" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden>⛶</button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <!-- WF-20: bloom glow, from the same three.js release (r128 = 0.128.0). -->

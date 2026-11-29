@@ -13,6 +13,7 @@ import {
   PLAYER_SPEED_FWD,
   PLAYER_SPEED_REV,
   PLAYER_TURN_RATE,
+  MOUSE_TURN_PER_PX,
   TANK_VARIANTS,
   WHITE_HOT,
   WORLD_R,
@@ -25,6 +26,7 @@ import {
   fire,
   keepOnly,
   keys,
+  mouseTurn,
   obstacles,
   pShots,
   particles,
@@ -67,7 +69,7 @@ import {
   updateGridPulse,
 } from './world.js';
 import { damageFlash, drawRadar, hintBar, radarDrawn, showToast, updateHUD } from './radar.js';
-import { onStartKey } from './input.js';
+import { onStartKey, releasePointer } from './input.js';
 
 var enemiesRemainingInWave = 0;
 var enemyIdCounter = 0;
@@ -258,6 +260,7 @@ function playerHit() {
 
 function gameOver() {
   G.state = 'gameover';
+  releasePointer();
   useScriptedTactics();
   document.getElementById('finalScore').textContent = G.score;
   document.getElementById('finalWave').textContent = 'Reached wave ' + G.wave;
@@ -292,7 +295,8 @@ function updatePlayer(dt) {
   player.turnVel += (turnInput - player.turnVel) * turnEase;
   player.throttleVel += (throttleInput - player.throttleVel) * throttleEase;
 
-  player.yaw += player.turnVel * PLAYER_TURN_RATE * dt;
+  player.yaw += player.turnVel * PLAYER_TURN_RATE * dt - mouseTurn.dx * MOUSE_TURN_PER_PX;
+  mouseTurn.dx = 0;
   var spd = player.throttleVel >= 0 ? PLAYER_SPEED_FWD : PLAYER_SPEED_REV;
   var fwd = forwardOf(player.yaw);
   player.x += fwd.x * player.throttleVel * spd * dt;

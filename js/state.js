@@ -12,6 +12,8 @@ export const G = {
 export const keys = {};
 export const touchDrive = { active: false, throttle: 0, turn: 0 };
 export const fire = { held: false };
+// Mouse movement while the pointer is locked, in pixels, used up by the next player update (WF-28).
+export const mouseTurn = { dx: 0 };
 
 export const player = { x: 0, z: 0, yaw: 0, turnVel: 0, throttleVel: 0 };
 export const enemies = [];
