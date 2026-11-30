@@ -1,5 +1,5 @@
 // Keyboard, mouse and touch input (moved in WF-34).
-import { G, keys, touchDrive, fire } from './state.js';
+import { G, keys, touchDrive, fire, mouseTurn } from './state.js';
 import { ensureAudio, resumeAudio, toggleCommsMuted } from './audio.js';
 import { canvas } from './scene.js';
 // Enter on the title starts a game; main.js registers how.
@@ -13,6 +13,7 @@ window.addEventListener('keydown', function (ev) {
   if (ev.key === ' ') fire.held = true;
   var withModifier = ev.ctrlKey || ev.metaKey || ev.altKey;
   if (ev.key.toLowerCase() === 'm' && !ev.repeat && !withModifier && ev.target.tagName !== 'INPUT') toggleCommsMuted();
+  if (ev.key.toLowerCase() === 'f' && !ev.repeat && !withModifier && ev.target.tagName !== 'INPUT') toggleFullscreen();
   if (ev.key === 'Enter') {
     if (G.state === 'title') startHandler();
   }
@@ -27,6 +28,36 @@ canvas.addEventListener('mousedown', function () {
   ensureAudio();
   resumeAudio();
   fire.held = true;
+  if (document.pointerLockElement !== canvas) lockPointer();
+});
+
+// Mouse steering (WF-28): only with the pointer locked, so a mouse resting on the page does not turn the tank.
+function lockPointer() {
+  // Older browsers return undefined, newer ones a promise that rejects if the user left the lock moments ago.
+  var request = canvas.requestPointerLock();
+  if (request && request.catch) request.catch(function () {});
+}
+export function releasePointer() {
+  if (document.pointerLockElement === canvas) document.exitPointerLock();
+}
+document.addEventListener('mousemove', function (ev) {
+  if (document.pointerLockElement === canvas) mouseTurn.dx += ev.movementX;
+});
+
+const fullscreenToggle = document.getElementById('fullscreenToggle');
+fullscreenToggle.hidden = !document.fullscreenEnabled;
+function toggleFullscreen() {
+  if (!document.fullscreenEnabled) return;
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(function () {});
+}
+fullscreenToggle.addEventListener('click', function (ev) {
+  toggleFullscreen();
+  // A mouse click leaves focus on the button, and Space (fire) would then press it again.
+  if (ev.detail > 0) fullscreenToggle.blur();
+});
+document.addEventListener('fullscreenchange', function () {
+  fullscreenToggle.setAttribute('aria-pressed', String(!!document.fullscreenElement));
 });
 window.addEventListener('mouseup', function () {
   fire.held = false;
